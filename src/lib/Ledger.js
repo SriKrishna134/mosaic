@@ -13,7 +13,7 @@ export async function logCustodyEvent({ sessionId, fragmentIndex, action, finger
   });
   if (error) console.warn("[MOSAIC] ledger insert failed:", error.message);
 }
-
+ 
 /**
  * Subscribes to live custody events for a given session via Supabase
  * Realtime, calling onEvent(row) for each new row. Returns an unsubscribe
