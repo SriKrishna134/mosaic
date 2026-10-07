@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MEDISIM THEME — "Ward Light"
+   A quiet, paper-and-linen clinical theme. No dark ambience, no glow,
+   no glassmorphism. Built around the idea of a real patient chart:
+   a rail of stages on the left, a single page of content on the right.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz@0,8..60;1,8..60&display=swap');
+
+:root{
+  /* Surfaces */
+  --paper:        #F3F6F4;   /* page background, cool off-white */
+  --surface:      #FFFFFF;   /* cards */
+  --surface-2:    #ECF1EE;   /* recessed panels */
+  --line:         #DDE5E0;
+  --line-strong:  #C4D0C9;
+
+  /* Ink */
+  --ink:          #1B2420;
+  --ink-soft:     #53615A;
+  --ink-faint:    #8B968F;
+  --ink-on-sage:  #F4F8F6;
+
+  /* Clinical accents — one primary, two supporting, used with intent */
+  --sage:         #2F5C4B;   /* primary: progress, confirm, correct */
+  --sage-strong:  #204236;
+  --sage-tint:    #E3EEE8;
+  --teal:         #2C6E7F;   /* informational: auscultation, notes */
+  --teal-tint:    #E3EEF0;
+  --amber:        #8C6118;   /* caution: abnormal, positive finding */
+  --amber-tint:   #F3ECDB;
+  --rose:         #93403D;   /* critical: missed item, danger vital */
+  --rose-tint:    #F4E7E4;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 24px;
+
+  --shadow-1: 0 1px 2px rgba(27,36,32,0.05);
+  --shadow-2: 0 8px 24px rgba(27,36,32,0.08);
+
+  --font-ui:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-voice: 'Source Serif 4', Georgia, serif;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+html, body, #root{ height: 100%; }
+body{
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea{ font-family: inherit; }
+::selection{ background: var(--sage-tint); color: var(--sage-strong); }
+
+::-webkit-scrollbar{ width: 8px; height: 8px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: var(--line-strong); border-radius: 8px; }
+
+a{ color: var(--sage); }
+
+/* ── Focus states — always visible, never suppressed ─────────────── */
+:focus-visible{
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 13.5px; font-weight: 500;
+  padding: 9px 16px; border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.btn:hover{ border-color: var(--sage); background: var(--sage-tint); }
+.btn:active{ transform: translateY(1px); }
+.btn:disabled{ opacity: .45; cursor: not-allowed; }
+.btn-primary{ background: var(--sage); border-color: var(--sage); color: #fff; }
+.btn-primary:hover{ background: var(--sage-strong); border-color: var(--sage-strong); }
+.btn-quiet{ border-color: transparent; background: transparent; }
+.btn-quiet:hover{ background: var(--surface-2); border-color: transparent; }
+.btn-sm{ padding: 6px 12px; font-size: 12.5px; }
+
+/* ── Inputs ────────────────────────────────────────────────────────── */
+.field{
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field:focus{ border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-tint); }
+textarea.field{ resize: vertical; min-height: 84px; line-height: 1.6; }
+
+/* ── Cards & chart page ────────────────────────────────────────────── */
+.card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+}
+.panel{
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+/* ── Tags ──────────────────────────────────────────────────────────── */
+.chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11.5px; font-weight: 500;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft); background: var(--surface);
+}
+.chip-sage{ border-color: var(--sage); color: var(--sage-strong); background: var(--sage-tint); }
+.chip-teal{ border-color: var(--teal); color: var(--teal); background: var(--teal-tint); }
+.chip-amber{ border-color: var(--amber); color: var(--amber); background: var(--amber-tint); }
+.chip-rose{ border-color: var(--rose); color: var(--rose); background: var(--rose-tint); }
+
+/* ── Motion — one deliberate entrance, respected reduced-motion ──── */
+@keyframes riseIn{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+.enter{ animation: riseIn .38s cubic-bezier(.22,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ── Layout shell ──────────────────────────────────────────────────── */
+.shell{
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 248px 1fr;
+}
+@media (max-width: 860px){
+  .shell{ grid-template-columns: 1fr; }
+}
