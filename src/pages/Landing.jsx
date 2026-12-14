@@ -366,7 +366,7 @@ export default function Landing({ onEnter }) {
       {/* nav */}
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 80, display: "flex", justifyContent: "space-between", padding: "22px 4vw", fontFamily: SANS, fontSize: 12, color: "#fff", mixBlendMode: "difference", pointerEvents: "none" }}>
         <span>MOSAIC</span>
-        <button onClick={onEnter} style={{ all: "unset", pointerEvents: "auto", cursor: "pointer", fontSize: 12 }}>Skip to demo</button>
+        {/* <button onClick={onEnter} style={{ all: "unset", pointerEvents: "auto", cursor: "pointer", fontSize: 12 }}>Skip</button> */}
       </nav>
 
       <section ref={ref} style={{ height: "1000vh", position: "relative" }}>

@@ -1,30 +1,4 @@
-/** 
- * MediSim — RAG Service (Frontend-Native via Supabase pgvector)
- * ==============================================================
- * ARCHITECTURE DECISION:
- *   Instead of a separate Python/Pinecone backend, we use:
- *   - Supabase pgvector extension (PostgreSQL vector similarity search)
- *   - OpenAI text-embedding-3-small API called from frontend
- *   - Results cached in sessionStorage for low latency
- *
- * This means:
- *   Frontend → OpenAI (embed query) → Supabase pgvector (similarity search)
- *   → Claude AI (generate answer from retrieved context)
- *
- *   Zero separate backend. Single deployment. ~200ms total latency.
- *
- * RAG is used ONLY for (per PDF spec):
- *   - Evaluation explanations (debrief after diagnosis)
- *   - Clinical reference answers
- *   - Differential diagnosis support
- *   - Educational explanations
- *
- * RAG is NOT used for patient conversation (that uses the prebuilt response_map).
- *
- * Supabase SQL needed (pgvector):
- *   CREATE EXTENSION IF NOT EXISTS vector;
- *   -- See: supabase/migrations/002_pgvector.sql
- */
+
 
 import supabase from "../supabase/client.js";
 

@@ -1,17 +1,4 @@
-/**
- * motion.jsx — the shared "feel" for every MOSAIC page.
- *
- *   npm i lenis
- *
- * What lives here (all lifted from the SERENITY landing, re-themed):
- *   - tokens + the four fragment colours/patterns (a fragment keeps its colour on every page)
- *   - <Shell>   : smooth scroll (Lenis), soft cursor, base styles, and the page curtain
- *   - leave(fn) : plays the curtain over the page, THEN calls fn (use it for navigation)
- *   - useScrub  : 0..1 progress of a tall section while its sticky child is pinned
- *   - <Lines>   : masked line-by-line reveal
- *   - <Scramble>: text that resolves out of noise
- *   - <Mark>    : the 2x2 mosaic logo mark (its seams are the whole idea)
- */
+
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 

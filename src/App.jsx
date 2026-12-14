@@ -3,6 +3,7 @@ import Landing from "./pages/Landing";
 import FragmentationFlow from "./pages/FragmentationFlow";
 import VaultSummary from "./pages/VaultSummary";
 import LoginDemo from "./pages/LoginDemo";
+import Implementation from "./pages/Implementation"; // NEW: REMP pitch demo
 
 /**
  * App.jsx — MOSAIC demo shell.
@@ -19,7 +20,7 @@ import LoginDemo from "./pages/LoginDemo";
  *   - account     { email } once a Supabase auth account exists
  */
 export default function App() {
-  const [view, setView] = useState("landing"); // landing | fragments | vault | login
+  const [view, setView] = useState("landing"); // landing | fragments | vault | login | implementation
   const [fragments, setFragments] = useState([null, null, null, null]);
   const [password, setPassword] = useState(null);
   const [account, setAccount] = useState(null);
@@ -41,6 +42,16 @@ export default function App() {
 
   return (
     <div id="mosaic-app">
+      {/* NEW: entry point to the implementation demo, shown on every original view */}
+      {view !== "implementation" && (
+        <button
+          onClick={() => setView("implementation")}
+          style={{ position: "fixed", top: 12, right: 12, zIndex: 1000 }}
+        >
+          Open REMP implementation →
+        </button>
+      )}
+
       {view === "landing" && <Landing onEnter={() => setView("fragments")} />}
 
       {view === "fragments" && (
@@ -68,6 +79,9 @@ export default function App() {
       )}
 
       {view === "login" && <LoginDemo account={account} password={password} onRestart={restart} />}
+
+      {/* NEW: self-contained REMP login page with MOSAIC embedded */}
+      {view === "implementation" && <Implementation onBack={() => setView("landing")} />}
     </div>
   );
 }
